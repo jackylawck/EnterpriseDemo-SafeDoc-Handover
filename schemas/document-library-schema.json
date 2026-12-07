@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EnterpriseDemo M365 SafeDoc Handover - Document Library Schema",
+  "description": "Sanitized reference column definitions for a SharePoint Document Library enforcing a 5-state deterministic handover lifecycle.",
+  "siteUrl": "https://demo-tenant.sharepoint.com/sites/EnterpriseDemo-SafeDoc-Handover",
+  "libraryName": "Documents",
+  "formReference": "Demo-Form",
+  "aiComponent": false,
+  "versioningPolicy": {
+    "majorVersioningEnabled": true,
+    "auditRationale": "Preserves immutable content version prior to lock and library version immediately after lock."
+  },
+  "columns": [
+    {
+      "internalName": "DocStatus",
+      "displayName": "DocStatus",
+      "type": "Choice",
+      "required": true,
+      "defaultValue": "Draft",
+      "choices": [
+        "Draft",
+        "Ready for Review",
+        "In Review",
+        "Delivery Failed",
+        "Finalized"
+      ],
+      "governanceRole": "Five-state deterministic machine preventing infinite self-trigger loops and automated retry storms."
+    },
+    {
+      "internalName": "ReviewerNote",
+      "displayName": "ReviewerNote",
+      "type": "Note",
+      "required": false,
+      "governanceRole": "Handover note frozen into DeliverySnapshot before notification dispatch."
+    }
+  ]
+}
