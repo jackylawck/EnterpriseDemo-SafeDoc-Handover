@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Governance_Delivery_Log Audit List Schema",
+  "description": "Sanitized append-oriented SharePoint List schema tracking handover attempts, dual version snapshots, and delivery outcomes.",
+  "siteUrl": "https://demo-tenant.sharepoint.com/sites/EnterpriseDemo-SafeDoc-Handover",
+  "listName": "Governance_Delivery_Log",
+  "aiComponent": false,
+  "privacyNote": "Logs operational metadata only. Production adopters must enforce restricted delete permissions and Microsoft Purview retention policies.",
+  "columns": [
+    {
+      "internalName": "Title",
+      "displayName": "Title",
+      "type": "Text",
+      "required": true,
+      "description": "Target document filename captured at trigger time."
+    },
+    {
+      "internalName": "DeliveryId",
+      "displayName": "DeliveryId",
+      "type": "Text",
+      "required": true,
+      "description": "Unique Power Automate workflow run ID (workflow()?['run']?['name']) serving as idempotency and manual reconciliation key."
+    },
+    {
+      "internalName": "DeliveryContentVersion",
+      "displayName": "DeliveryContentVersion",
+      "type": "Text",
+      "required": true,
+      "description": "Document version snapshot captured before LockInReview mutates metadata."
+    },
+    {
+      "internalName": "LibraryVersionAfterLock",
+      "displayName": "LibraryVersionAfterLock",
+      "type": "Text",
+      "required": false,
+      "description": "SharePoint library version returned immediately after LockInReview succeeds."
+    },
+    {
+      "internalName": "SubmittedBy",
+      "displayName": "SubmittedBy",
+      "type": "Text",
+      "required": true,
+      "example": "user@companydemo.com"
+    },
+    {
+      "internalName": "DeliverySummary",
+      "displayName": "DeliverySummary",
+      "type": "Note",
+      "required": false,
+      "description": "Snapshot of ReviewerNote submitted with Demo-Form."
+    },
+    {
+      "internalName": "DeliveryStatus",
+      "displayName": "DeliveryStatus",
+      "type": "Choice",
+      "required": true,
+      "choices": [
+        "Attempted",
+        "Notified",
+        "Failed"
+      ]
+    }
+  ]
+}
