@@ -1,5 +1,5 @@
-# EnterpriseDemo-M365-SafeDoc-Handover
-### M365 文件安全交接與留痕範本 | M365 Safe Document Handover
+# EnterpriseDemo-SafeDoc-Handover
+### 文件安全交接與留痕範本 | Safe Document Handover
 
 [繁體中文](#繁體中文) | [English](#english)
 
