@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- SEO Core Meta -->
-  <title>M365 文件安全交接與留痕範本 | EnterpriseDemo-M365-SafeDoc-Handover</title>
-  <meta name="description" content="零額外授權、純規則非 AI 之 Microsoft 365 文件安全交接與留痕參考實作。以 SharePoint 五態鎖定、雙版本快照與不歸點防護，取代混亂的共用資料夾與電郵附件。">
-  <meta name="keywords" content="EnterpriseDemo-M365-SafeDoc-Handover, M365 文件安全交接, SharePoint State Machine, Power Automate Fault Injection, ISO 27001 Control Mapping, ISO 27701, HK PDPO Cap 486, GDPR Privacy by Design, Governance as Code">
+  <title>M365 文件安全交接與留痕範本 | EnterpriseDemo-SafeDoc-Handover</title>
+  <meta name="description" content="無需額外授權、純規則驅動（非 AI）的 Microsoft 365 文件安全交接與留痕參考實作。透過 SharePoint 五態狀態鎖定、雙版本快照與不歸點防重機制，取代共用資料夾與電郵附件交接。">
+  <meta name="keywords" content="EnterpriseDemo-SafeDoc-Handover, M365 文件安全交接, SharePoint State Machine, Power Automate Fault Injection, ISO 27001 Control Mapping, ISO 27701, HK PDPO Cap 486, GDPR Privacy by Design, Governance as Code">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta name="google-site-verification" content="JZ5UohX-CcP_fQV0_DI9VadkKY4ZoTTkUifL88-fIcY">
-  <link rel="canonical" href="https://jackylawck.github.io/EnterpriseDemo-M365-SafeDoc-Handover/">
+  <link rel="canonical" href="https://jackylawck.github.io/EnterpriseDemo-SafeDoc-Handover/">
 
   <!-- Author Metadata (Hidden from visible UI, preserved for search indexing) -->
   <meta name="author" content="羅子淇 (Jacky Law)">
@@ -18,16 +18,16 @@
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://jackylawck.github.io/EnterpriseDemo-M365-SafeDoc-Handover/">
-  <meta property="og:title" content="M365 文件安全交接與留痕範本 | EnterpriseDemo-M365-SafeDoc-Handover">
-  <meta property="og:description" content="零額外授權、純規則非 AI 之 M365 文件受控交接參考實作，含四情境故障注入互動模擬器與脫敏藍圖。">
+  <meta property="og:url" content="https://jackylawck.github.io/EnterpriseDemo-SafeDoc-Handover/">
+  <meta property="og:title" content="M365 文件安全交接與留痕範本 | EnterpriseDemo-SafeDoc-Handover">
+  <meta property="og:description" content="無需額外授權、純規則驅動（非 AI）的 M365 受控文件交接參考實作，附四情境故障注入互動模擬器與脫敏藍圖。">
   <meta property="og:locale" content="zh_HK">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="Enterprise Demo Framework">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#0f4c81">
 
-  <!-- Strict Zero-Inline, Zero-External-Request CSP (Zero Browser Console Warnings) -->
+  <!-- Strict Zero-Inline, Zero-External-Request CSP -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
   <meta name="referrer" content="no-referrer">
 
@@ -43,7 +43,7 @@
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://jackylawck.github.io/EnterpriseDemo-M365-SafeDoc-Handover/#org",
+        "@id": "https://jackylawck.github.io/EnterpriseDemo-SafeDoc-Handover/#org",
         "name": "Enterprise Demo Framework",
         "url": "https://github.com/jackylawck"
       },
@@ -55,13 +55,13 @@
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://jackylawck.github.io/EnterpriseDemo-M365-SafeDoc-Handover/#software",
-        "name": "EnterpriseDemo-M365-SafeDoc-Handover",
+        "@id": "https://jackylawck.github.io/EnterpriseDemo-SafeDoc-Handover/#software",
+        "name": "EnterpriseDemo-SafeDoc-Handover",
         "alternateName": "M365 文件安全交接與留痕範本",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Microsoft 365, Web Browser",
         "author": { "@id": "https://github.com/jackylawck/#author" },
-        "publisher": { "@id": "https://jackylawck.github.io/EnterpriseDemo-M365-SafeDoc-Handover/#org" },
+        "publisher": { "@id": "https://jackylawck.github.io/EnterpriseDemo-SafeDoc-Handover/#org" },
         "description": "Control-mapped, strictly non-AI Microsoft 365 reference implementation demonstrating deterministic 5-state document handover, dual-version audit logging, and Point-of-No-Return fault-injection resilience.",
         "license": "https://opensource.org/licenses/MIT"
       },
@@ -70,10 +70,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What problem does EnterpriseDemo-M365-SafeDoc-Handover solve?",
+            "name": "What problem does EnterpriseDemo-SafeDoc-Handover solve?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It replaces ad-hoc Shared Drives and email attachments with a native Microsoft 365 5-state handover workflow that locks submitted documents, captures pre-lock and post-lock version numbers, and prevents duplicate executive notifications on errors."
+              "text": "It replaces ad-hoc Shared Drives and email attachments with a native Microsoft 365 5-state handover workflow that locks submitted documents, captures pre-lock and post-lock version numbers, and prevents duplicate reviewer notifications on errors."
             }
           },
           {
@@ -105,10 +105,10 @@
 
   <main class="container">
     <section class="hero">
-      <p class="eyebrow" data-i18n="eyebrow">表層說人話・底層留專業・純規則非 AI 原生態</p>
-      <h1 data-i18n="heroTitle">告別混亂的共用資料夾與電郵附件：讓重要文件交接「有憑有據、出錯不重發」</h1>
+      <p class="eyebrow" data-i18n="eyebrow">企業管治與流程自動化・非 AI 確定性參考實作</p>
+      <h1 data-i18n="heroTitle">取代共用資料夾與電郵附件：實現版本可追溯、異常不重發的文件交接機制</h1>
       <p class="lead" data-i18n="heroLead">
-        這是一個以 Microsoft 365 原生組件打造的參考實作範本（Reference Implementation）。不買額外授權、亦不依賴黑盒 AI，只靠 SharePoint、Power Automate 與 Teams，就能讓每份待批文件「交出哪一版、何時通知、失敗如何安全止損」都有清楚紀錄。
+        本專案為一套基於 Microsoft 365 原生組件的參考實作原型（Reference Implementation）。無需額外採購第三方授權，亦不含任何 AI 推論組件，僅運用 SharePoint Online、Power Automate 與 Teams，即可確保每份待批文件在提交版本、通知時間與異常復原上皆具備完整審計軌跡。
       </p>
 
       <div class="badge-bar" aria-label="Architecture highlights">
@@ -121,34 +121,34 @@
 
     <section class="grid-two" aria-label="Problem and solution comparison">
       <article class="card card-muted">
-        <h2 data-i18n="painTitle">傳統做法常見痛點（日常白話）</h2>
+        <h2 data-i18n="painTitle">傳統檔案交接的常見風險</h2>
         <ul class="clean-list">
-          <li data-i18n="pain1">檔案放在 Shared Drive 或經電郵附件來回傳送，事後難以釐清管理層當時看的是哪一版。</li>
-          <li data-i18n="pain2">通知流程中途出錯，檔案狀態卡死或陷入無限重試，重複轟炸審閱人。</li>
-          <li data-i18n="pain3">單靠口頭交接，缺乏可供內部審計對帳的結構化版本紀錄。</li>
+          <li data-i18n="pain1">透過共用資料夾（Shared Drive）或電郵附件來回傳送文件，事後難以舉證審閱人當時檢視的修訂版本。</li>
+          <li data-i18n="pain2">自動化通知中途發生異常時，檔案狀態容易卡死，或因重試機制導致重複發送通知。</li>
+          <li data-i18n="pain3">缺乏統一的結構化交接紀錄，難以滿足內部審計與合規覆核的追溯要求。</li>
         </ul>
       </article>
       <article class="card card-accent">
-        <h2 data-i18n="solTitle">本參考範本的解決方式</h2>
+        <h2 data-i18n="solTitle">本參考架構的治理機制</h2>
         <ul class="clean-list">
-          <li data-i18n="sol1">五態鎖定流程：提交送審後自動鎖定狀態，避免未審完被覆寫或重複觸發。</li>
-          <li data-i18n="sol2">雙版本留痕：同步記錄「鎖定前內容版」與「鎖定後庫版本」，方便日後稽核回溯。</li>
-          <li data-i18n="sol3">不歸點防護（Point of No Return）：通知一旦送出，即使後續記帳失敗也絕不回滾重發。</li>
+          <li data-i18n="sol1">五態狀態鎖定：文件提交送審後自動鎖定狀態，避免審批期間遭意外覆寫或重複觸發流程。</li>
+          <li data-i18n="sol2">雙版本同步留痕：於審計清單同步記錄「鎖定前內容版本」與「鎖定後庫版本」，建立清晰版本演進軌跡。</li>
+          <li data-i18n="sol3">不歸點防重機制（Point of No Return）：通知一旦成功送達，即使後續更新審計日誌失敗亦不回滾狀態，避免重複通知審閱人。</li>
         </ul>
       </article>
     </section>
 
     <section class="simulator card" aria-labelledby="simHeading">
       <div class="sim-header">
-        <h2 id="simHeading" data-i18n="simTitle">互動沙盒模擬器：30 秒看懂正向交接與故障止損</h2>
-        <p class="subtext" data-i18n="simSub">點選下方四種沙盒實測情境，即時觀察文件狀態、節點軌跡、審計清單與警報輸出（100% 瀏覽器端確定性模擬，無資料上傳）。</p>
+        <h2 id="simHeading" data-i18n="simTitle">互動沙盒模擬器：正常交付與故障注入復原驗證</h2>
+        <p class="subtext" data-i18n="simSub">點選下列四項沙盒實測情境，檢視文件狀態轉換、工作流執行軌跡、審計清單紀錄與系統警報輸出（純瀏覽器端確定性模擬，無資料傳輸）。</p>
       </div>
 
       <div class="scenario-bar" role="group" aria-label="Simulation scenarios">
         <button type="button" class="scenario-btn active" data-scenario="t1" aria-pressed="true" data-i18n="btnT1">Test 1：正常交接</button>
-        <button type="button" class="scenario-btn" data-scenario="t2" aria-pressed="false" data-i18n="btnT2">Test 2：鎖狀態失敗＋檔案鎖定</button>
-        <button type="button" class="scenario-btn" data-scenario="t3" aria-pressed="false" data-i18n="btnT3">Test 3：Teams 失敗安全回滾</button>
-        <button type="button" class="scenario-btn" data-scenario="t4" aria-pressed="false" data-i18n="btnT4">Test 4：記帳失敗（不歸點防重）</button>
+        <button type="button" class="scenario-btn" data-scenario="t2" aria-pressed="false" data-i18n="btnT2">Test 2：狀態鎖定失敗與檔案鎖定</button>
+        <button type="button" class="scenario-btn" data-scenario="t3" aria-pressed="false" data-i18n="btnT3">Test 3：Teams 通知失敗安全回滾</button>
+        <button type="button" class="scenario-btn" data-scenario="t4" aria-pressed="false" data-i18n="btnT4">Test 4：審計更新失敗（不歸點防重）</button>
       </div>
 
       <div class="sim-grid" aria-live="polite">
@@ -195,60 +195,60 @@
       </div>
 
       <div class="explain-box">
-        <p><strong data-i18n="lblPlainTakeaway">白話重點：</strong> <span id="simPlain"></span></p>
-        <p><strong data-i18n="lblTechTakeaway">底層工程與稽核原理：</strong> <span id="simTech"></span></p>
+        <p><strong data-i18n="lblPlainTakeaway">治理與業務重點：</strong> <span id="simPlain"></span></p>
+        <p><strong data-i18n="lblTechTakeaway">工程實作與審計機制：</strong> <span id="simTech"></span></p>
       </div>
     </section>
 
     <section class="deep-dive" aria-labelledby="deepHeading">
-      <h2 id="deepHeading" data-i18n="deepTitle">底層專業視角（架構師、法務與審計員查閱）</h2>
+      <h2 id="deepHeading" data-i18n="deepTitle">技術架構、法規適用性與資安邊界</h2>
 
       <details open>
         <summary data-i18n="det1Title">1. 脫敏技術藍圖與管治文件（Schemas, Flows & Compliance）</summary>
         <div class="details-body">
-          <p data-i18n="det1Desc">所有真實租戶 ID、員工電郵與內部表單編號均已替換為 Demo 佔位符，僅保留可驗證的結構與表達式：</p>
+          <p data-i18n="det1Desc">所有真實租戶 ID、員工電郵與內部表單編號均已替換為通用 Demo 佔位符，僅保留可驗證的資料結構與工作流表達式：</p>
           <ul class="clean-list">
             <li><a href="./schemas/document-library-schema.json">schemas/document-library-schema.json</a> — <span data-i18n="linkDocSchema">五態文件庫欄位與版本控制定義</span></li>
-            <li><a href="./schemas/governance-delivery-log-schema.json">schemas/governance-delivery-log-schema.json</a> — <span data-i18n="linkLogSchema">交付審計清單結構（雙版本＋唯一識別碼）</span></li>
+            <li><a href="./schemas/governance-delivery-log-schema.json">schemas/governance-delivery-log-schema.json</a> — <span data-i18n="linkLogSchema">交付審計清單結構（雙版本與唯一識別碼）</span></li>
             <li><a href="./flows/safedoc-handover-workflow.sanitized.json">flows/safedoc-handover-workflow.sanitized.json</a> — <span data-i18n="linkFlow">v4.1 容錯工作流脫敏 JSON 藍圖</span></li>
-            <li><a href="https://github.com/jackylawck/EnterpriseDemo-M365-SafeDoc-Handover/blob/main/GOVERNANCE_AND_COMPLIANCE.md" target="_blank" rel="noopener noreferrer">GOVERNANCE_AND_COMPLIANCE.md</a> — <span data-i18n="linkGovDoc">完整法規適用性評估、非 AI 聲明與責任邊界文件</span></li>
-            <li><a href="https://github.com/jackylawck/EnterpriseDemo-M365-SafeDoc-Handover/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a> — <span data-i18n="linkSecDoc">資安防護配置與平台邊界聲明</span></li>
+            <li><a href="https://github.com/jackylawck/EnterpriseDemo-SafeDoc-Handover/blob/main/GOVERNANCE_AND_COMPLIANCE.md" target="_blank" rel="noopener noreferrer">GOVERNANCE_AND_COMPLIANCE.md</a> — <span data-i18n="linkGovDoc">法規適用性評估、非 AI 聲明與責任邊界文件</span></li>
+            <li><a href="https://github.com/jackylawck/EnterpriseDemo-SafeDoc-Handover/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a> — <span data-i18n="linkSecDoc">資安防護配置與代管平台邊界聲明</span></li>
           </ul>
         </div>
       </details>
 
       <details open>
-        <summary data-i18n="det2Title">2. 全球法規與標準適用性矩陣（反過度定性・不適用項目誠實列明）</summary>
+        <summary data-i18n="det2Title">2. 國際標準與法規適用性矩陣</summary>
         <div class="details-body">
-          <p data-i18n="det2Disclaimer">本專案為純確定性、非 AI 之技術參考實作（Reference Implementation），不代表組織已獲任何 ISO 認證或法定合規背書。以下如實反映各項中外標準與法規之適用邊界：</p>
+          <p data-i18n="det2Disclaimer">本專案為純確定性、非 AI 之技術參考實作（Reference Implementation），並非已獲認證之管理體系。以下客觀列明各項中外標準與法規之控制項對齊參考與不適用範圍：</p>
           <table class="data-table">
             <thead>
               <tr>
                 <th data-i18n="thFramework">法規／標準</th>
-                <th data-i18n="thApplicability">適用狀態</th>
-                <th data-i18n="thRationale">實質對齊與邊界說明</th>
+                <th data-i18n="thApplicability">適用定性</th>
+                <th data-i18n="thRationale">控制項對齊與責任邊界說明</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td data-i18n="fw1Name">ISO/IEC 27001:2022（資訊安全）</td>
-                <td><span class="pill pill-ok" data-i18n="fw1Status">控制項對齊參考</span></td>
-                <td data-i18n="fw1Note">技術架構支援 A.5.15（存取控制）與 A.8.15（日誌留痕）；認證屬於組織 ISMS 範疇，需由採用方補齊租戶權限與運維制度。</td>
+                <td><span class="pill pill-ok" data-i18n="fw1Status">控制目標對齊參考</span></td>
+                <td data-i18n="fw1Note">技術架構支援存取隔離（A.5.15）與日誌留痕（A.8.15）；認證屬於組織整體 ISMS 範疇，採用方仍須配置 Entra ID 條件式存取與網站權限治理。</td>
               </tr>
               <tr>
                 <td data-i18n="fw2Name">ISO/IEC 27701 / 香港 PDPO / 歐盟 GDPR</td>
                 <td><span class="pill pill-warn" data-i18n="fw2Status">設計支援／部署端適用</span></td>
-                <td data-i18n="fw2Note">本靜態展示頁零收集、零 Cookie；企業部署至生產環境時，審計清單僅記最小必要操作欄位，採用方（Data User / Controller）須設定 Purview 保留期與存取限制。</td>
+                <td data-i18n="fw2Note">本靜態展示頁不收集任何個人資料；企業部署至生產環境時，審計清單僅記錄最小必要操作欄位，採用方（Data User / Controller）須負責 Microsoft Purview 保留期、清單防刪權限及私隱通知。</td>
               </tr>
               <tr>
                 <td data-i18n="fw3Name">EU AI Act / ISO/IEC 42001:2023</td>
                 <td><span class="pill pill-neutral" data-i18n="fw3Status">明確不適用（非 AI）</span></td>
-                <td data-i18n="fw3Note">全流程屬規則式狀態機，不含機器學習推論或 AI 系統，不屬於 EU AI Act 第 3(1) 條規制範圍；若日後二次開發接入 Copilot／LLM 始須重啟 AI 風險評估。</td>
+                <td data-i18n="fw3Note">全流程屬確定性規則狀態機，不含機器學習或推論組件，不屬於 EU AI Act 第 3(1) 條定義之 AI 系統；僅於日後二次開發接入 Copilot 或 LLM 時始須重新啟動 AI 風險評估。</td>
               </tr>
               <tr>
                 <td data-i18n="fw4Name">國家網信辦（CAC）生成式 AI／算法規定</td>
                 <td><span class="pill pill-neutral" data-i18n="fw4Status">明確不適用（Out of Scope）</span></td>
-                <td data-i18n="fw4Note">不含生成式 AI 或算法推薦，亦非面向內地公眾服務；若跨國企業於內地部署涉跨境人員資料傳輸，則由採用方獨立評估《個保法》合規路徑。</td>
+                <td data-i18n="fw4Note">不含生成式 AI 與算法推薦，亦非面向內地公眾服務；若跨國企業於內地部署涉及人員資料跨境傳輸，由採用方另行評估《個保法》合規路徑。</td>
               </tr>
             </tbody>
           </table>
@@ -256,12 +256,12 @@
       </details>
 
       <details>
-        <summary data-i18n="det3Title">3. 展示頁資安防護與已知平台邊界（Security Posture）</summary>
+        <summary data-i18n="det3Title">3. 展示頁資安防護與代管平台邊界（Security Posture）</summary>
         <div class="details-body">
           <ul class="clean-list">
-            <li data-i18n="sec1">嚴格 CSP（default-src 'none'；顯式封鎖 connect-src/object-src/media-src；無 unsafe-inline；零外部 CDN、徽章圖片或追蹤腳本）。</li>
-            <li data-i18n="sec2">零伺服器依賴、零 Cookie、零資料留存；字典物件經深層凍結（Object.freeze）且全站不採用 innerHTML。</li>
-            <li data-i18n="sec3">已知平台邊界：GitHub Pages 靜態代管不支援自訂 HTTP 回應標頭（如 frame-ancestors 與 Permissions-Policy），刻意不於 <meta> 偽造無效標頭以免產生 Console 警告；如於企業內網自行部署，應於反向代理層補齊。</li>
+            <li data-i18n="sec1">嚴格內容安全政策（CSP）：設定 default-src 'none' 並顯式封鎖 connect-src、object-src 與 media-src，無 unsafe-inline，亦無任何外部 CDN、字體或追蹤請求。</li>
+            <li data-i18n="sec2">無伺服器端狀態與 DOM 防護：不設 Cookie 或持久化儲存；多語系字典經深層凍結（Object.freeze）唯讀，且全站僅使用 textContent 與 DOM API，無 innerHTML 注入面。</li>
+            <li data-i18n="sec3">已知代管平台邊界：GitHub Pages 靜態代管不支援自訂 HTTP 回應標頭（如 frame-ancestors 與 Permissions-Policy），故不於 <meta> 標籤宣告無效指令以免產生瀏覽器警告；企業內網自行部署時應於反向代理層補齊 HTTP 安全標頭。</li>
           </ul>
         </div>
       </details>
@@ -271,10 +271,10 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-meta">
-        <p data-i18n="footerLeft">© 2026 EnterpriseDemo-M365-SafeDoc-Handover • Sanitized Non-AI Reference Prototype (v4.1) • MIT License</p>
-        <p class="disclaimer" data-i18n="footerDisclaimer">免責聲明：本專案為企業管治與低代碼架構研究而設之脫敏示範（Enterprise Demo），所有資料、帳號與網址均為虛擬佔位符，不構成法律意見或認證背書。</p>
+        <p data-i18n="footerLeft">© 2026 EnterpriseDemo-SafeDoc-Handover • Sanitized Non-AI Reference Prototype (v4.1) • MIT License</p>
+        <p class="disclaimer" data-i18n="footerDisclaimer">免責聲明：本專案為企業管治與低代碼架構研究而設之脫敏參考實作（Enterprise Demo），所有資料、帳號與網址均為虛擬佔位符，不構成法律、合規或審計意見。</p>
       </div>
-      <a href="https://github.com/jackylawck/EnterpriseDemo-M365-SafeDoc-Handover" target="_blank" rel="noopener noreferrer" data-i18n="footerLink">查看 GitHub 原始碼與合規文件</a>
+      <a href="https://github.com/jackylawck/EnterpriseDemo-SafeDoc-Handover" target="_blank" rel="noopener noreferrer" data-i18n="footerLink">查看 GitHub 原始碼與合規文件</a>
     </div>
   </footer>
 </body>
