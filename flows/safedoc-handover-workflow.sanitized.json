@@ -1,0 +1,217 @@
+{
+  "metadata": {
+    "name": "EnterpriseDemo-M365-SafeDoc-Handover-Workflow",
+    "version": "4.1-sanitized",
+    "aiComponent": false,
+    "sanitizationPolicy": "All tenant IDs, employee emails, connection references, and internal administrative codes replaced with Demo placeholders.",
+    "demoSiteUrl": "https://demo-tenant.sharepoint.com/sites/EnterpriseDemo-SafeDoc-Handover",
+    "demoReviewerEmail": "reviewer@companydemo.com",
+    "demoAdminEmail": "admin@companydemo.com"
+  },
+  "definition": {
+    "triggers": {
+      "When_a_file_is_created_or_modified_properties_only": {
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://demo-tenant.sharepoint.com/sites/EnterpriseDemo-SafeDoc-Handover",
+            "table": "Documents"
+          }
+        },
+        "conditions": [
+          {
+            "expression": "@equals(triggerOutputs()?['body/DocStatus/Value'], 'Ready for Review')"
+          }
+        ]
+      }
+    },
+    "actions": {
+      "DeliverySnapshot": {
+        "type": "Compose",
+        "inputs": {
+          "DeliveryId": "@workflow()?['run']?['name']",
+          "FileName": "@triggerOutputs()?['body/{FilenameWithExtension}']",
+          "FileLink": "@triggerOutputs()?['body/{Link}']",
+          "DeliveryContentVersion": "@triggerOutputs()?['body/{VersionNumber}']",
+          "SubmittedBy": "@triggerOutputs()?['body/Editor/Email']",
+          "ReviewerNote": "@coalesce(triggerOutputs()?['body/ReviewerNote'], 'Demo-Form handover submitted without note.')"
+        },
+        "runAfter": {}
+      },
+      "ScopeCoreDelivery": {
+        "type": "Scope",
+        "runAfter": {
+          "DeliverySnapshot": ["Succeeded"]
+        },
+        "actions": {
+          "LockInReview": {
+            "type": "SharePointUpdateFileProperties",
+            "inputs": {
+              "dataset": "https://demo-tenant.sharepoint.com/sites/EnterpriseDemo-SafeDoc-Handover",
+              "table": "Documents",
+              "id": "@triggerOutputs()?['body/ID']",
+              "item": {
+                "DocStatus/Value": "In Review"
+              }
+            },
+            "runAfter": {}
+          },
+          "CreateAuditAttempted": {
+            "type": "SharePointCreateItem",
+            "inputs": {
+              "dataset": "https://demo-tenant.sharepoint.com/sites/EnterpriseDemo-SafeDoc-Handover",
+              "table": "Governance_Delivery_Log",
+              "item": {
+                "Title": "@outputs('DeliverySnapshot')?['FileName']",
+                "DeliveryId": "@outputs('DeliverySnapshot')?['DeliveryId']",
+                "DeliveryContentVersion": "@outputs('DeliverySnapshot')?['DeliveryContentVersion']",
+                "LibraryVersionAfterLock": "@outputs('LockInReview')?['body/{VersionNumber}']",
+                "SubmittedBy": "@outputs('DeliverySnapshot')?['SubmittedBy']",
+                "DeliverySummary": "@outputs('DeliverySnapshot')?['ReviewerNote']",
+                "DeliveryStatus/Value": "Attempted"
+              }
+            },
+            "runAfter": {
+              "LockInReview": ["Succeeded"]
+            }
+          },
+          "NotifyReviewer": {
+            "type": "TeamsPostMessageInChatOrChannel",
+            "comment": "POINT OF NO RETURN: Once notification succeeds, document status must never roll back.",
+            "inputs": {
+              "poster": "Flow bot",
+              "location": "Chat with Flow bot",
+              "recipient": "reviewer@companydemo.com",
+              "messageBody": "@concat(outputs('DeliverySnapshot')?['FileName'], ' | ', outputs('DeliverySnapshot')?['ReviewerNote'], ' | ', outputs('DeliverySnapshot')?['FileLink'])"
+            },
+            "runAfter": {
+              "CreateAuditAttempted": ["Succeeded"]
+            }
+          }
+        }
+      },
+      "UpdateAuditNotified": {
+        "type": "SharePointUpdateItem",
+        "comment": "Post-notification non-critical audit closure. Failure triggers reconciliation alert only.",
+        "inputs": {
+          "dataset": "https://demo-tenant.sharepoint.com/sites/EnterpriseDemo-SafeDoc-Handover",
+          "table": "Governance_Delivery_Log",
+          "id": "@outputs('CreateAuditAttempted')?['body/ID']",
+          "item": {
+            "Title": "@outputs('DeliverySnapshot')?['FileName']",
+            "DeliveryStatus/Value": "Notified"
+          }
+        },
+        "runAfter": {
+          "ScopeCoreDelivery": ["Succeeded"]
+        }
+      },
+      "SendAuditWarning": {
+        "type": "OutlookSendEmailV2",
+        "inputs": {
+          "to": "admin@companydemo.com",
+          "subject": "Audit Warning - Manual Reconciliation Required",
+          "body": "@concat('Teams notification succeeded. Status remains locked in In Review to prevent duplicate alerts. Reconcile DeliveryId: ', outputs('DeliverySnapshot')?['DeliveryId'])"
+        },
+        "runAfter": {
+          "UpdateAuditNotified": ["Failed", "TimedOut"]
+        }
+      },
+      "TerminateAuditWarn": {
+        "type": "Terminate",
+        "inputs": {
+          "runStatus": "Failed"
+        },
+        "runAfter": {
+          "SendAuditWarning": ["Succeeded", "Failed", "Skipped", "TimedOut"]
+        }
+      },
+      "ScopeRollback": {
+        "type": "Scope",
+        "runAfter": {
+          "ScopeCoreDelivery": ["Failed", "TimedOut", "Skipped"]
+        },
+        "actions": {
+          "RollbackDeliveryFailed": {
+            "type": "SharePointUpdateFileProperties",
+            "inputs": {
+              "dataset": "https://demo-tenant.sharepoint.com/sites/EnterpriseDemo-SafeDoc-Handover",
+              "table": "Documents",
+              "id": "@triggerOutputs()?['body/ID']",
+              "item": {
+                "DocStatus/Value": "Delivery Failed"
+              }
+            },
+            "runAfter": {}
+          },
+          "CheckAttemptedId": {
+            "type": "Compose",
+            "inputs": "@int(if(equals(actions('CreateAuditAttempted')?['status'], 'Succeeded'), outputs('CreateAuditAttempted')?['body/ID'], 0))",
+            "runAfter": {}
+          },
+          "Condition_HasAuditRecord": {
+            "type": "If",
+            "expression": {
+              "greater": ["@outputs('CheckAttemptedId')", 0]
+            },
+            "runAfter": {
+              "CheckAttemptedId": ["Succeeded"]
+            },
+            "actions": {
+              "UpdateAuditFailedInPlace": {
+                "type": "SharePointUpdateItem",
+                "inputs": {
+                  "table": "Governance_Delivery_Log",
+                  "id": "@outputs('CheckAttemptedId')",
+                  "item": {
+                    "Title": "@outputs('DeliverySnapshot')?['FileName']",
+                    "DeliveryStatus/Value": "Failed"
+                  }
+                }
+              }
+            },
+            "else": {
+              "actions": {
+                "CreateAuditFailedFallback": {
+                  "type": "SharePointCreateItem",
+                  "inputs": {
+                    "table": "Governance_Delivery_Log",
+                    "item": {
+                      "Title": "@outputs('DeliverySnapshot')?['FileName']",
+                      "DeliveryId": "@outputs('DeliverySnapshot')?['DeliveryId']",
+                      "DeliveryContentVersion": "@outputs('DeliverySnapshot')?['DeliveryContentVersion']",
+                      "SubmittedBy": "@outputs('DeliverySnapshot')?['SubmittedBy']",
+                      "DeliverySummary": "@outputs('DeliverySnapshot')?['ReviewerNote']",
+                      "DeliveryStatus/Value": "Failed"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "SendFailureAlert": {
+            "type": "OutlookSendEmailV2",
+            "inputs": {
+              "to": "admin@companydemo.com",
+              "subject": "Delivery Failed Alert",
+              "body": "@if(equals(actions('RollbackDeliveryFailed')?['status'], 'Succeeded'), 'Status safely rolled back to Delivery Failed. Resolve root cause and retry manually.', 'WARNING: State rollback failed (possible SharePoint file lock). Manual admin reset required.')"
+            },
+            "runAfter": {
+              "RollbackDeliveryFailed": ["Succeeded", "Failed", "Skipped", "TimedOut"],
+              "Condition_HasAuditRecord": ["Succeeded", "Failed", "Skipped", "TimedOut"]
+            }
+          },
+          "TerminateRollback": {
+            "type": "Terminate",
+            "inputs": {
+              "runStatus": "Failed"
+            },
+            "runAfter": {
+              "SendFailureAlert": ["Succeeded", "Failed", "Skipped", "TimedOut"]
+            }
+          }
+        }
+      }
+    }
+  }
+}
