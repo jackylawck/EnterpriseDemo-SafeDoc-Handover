@@ -4,7 +4,7 @@
 [繁體中文](#繁體中文) | [English](#english)
 
 > **Reference Implementation (v4.1 • Non-AI Deterministic Prototype)**  
-> 🔗 **Interactive Bilingual Simulator (GitHub Pages):** `https://jackylawck.github.io/EnterpriseDemo-M365-SafeDoc-Handover/`  
+> 🔗 **Interactive Bilingual Simulator (GitHub Pages):** `https://jackylawck.github.io/EnterpriseDemo-SafeDoc-Handover/`  
 > 📜 **Governance & Legal Boundaries:** [`GOVERNANCE_AND_COMPLIANCE.md`](./GOVERNANCE_AND_COMPLIANCE.md) · [`SECURITY.md`](./SECURITY.md)
 
 ---
@@ -33,7 +33,7 @@
 本儲存庫為脫敏示範（Enterprise Demo），所有真實公司網域、Tenant ID、員工電郵及內部行政表單編號均已移除並替換為通用佔位符（`Demo-Form`、`user@companydemo.com`、`https://demo-tenant.sharepoint.com`）：
 
 ```text
-EnterpriseDemo-M365-SafeDoc-Handover/
+EnterpriseDemo-SafeDoc-Handover/
 ├── index.html                                       # 雙語互動展示入口（嚴格 CSP、零外連）
 ├── assets/
 │   ├── css/style.css                                # 獨立樣式表（零外部 CDN／字體）
@@ -54,9 +54,9 @@ EnterpriseDemo-M365-SafeDoc-Handover/
 
 ### 3. 底層核心機制（架構師與審計員視角）
 
-* **五態狀態機與防自觸發：** 透過 `Draft` / `Ready for Review` / `In Review` / `Delivery Failed` / `Finalized` 五種狀態搭配觸發條件 `@equals(triggerOutputs()?['body/DocStatus/Value'], 'Ready for Review')`，避免流程寫回 `In Review` 或 `Delivery Failed` 時引發無限循環。
-* **雙版本對照留痕：** 同一筆 `Governance_Delivery_Log` 紀錄同時保存 `DeliveryContentVersion`（觸發時快照）與 `LibraryVersionAfterLock`（`LockInReview` 執行後回傳版本），輔以 Power Automate 執行識別碼作為唯一 `DeliveryId`。
-* **冪等式異常收斂：** 回滾容器 `ScopeRollback` 內透過 `int(if(equals(actions('CreateAuditAttempted')?['status'], 'Succeeded'), outputs('CreateAuditAttempted')?['body/ID'], 0))` 區分審計紀錄是否已建立——已建立則原地更新為 `Failed`（不產生重複列），若前序動作已跳過（Skipped）則由備援分支補寫 `Failed`。
+- **五態狀態機與防自觸發：** 透過 `Draft` / `Ready for Review` / `In Review` / `Delivery Failed` / `Finalized` 五種狀態搭配觸發條件 `@equals(triggerOutputs()?['body/DocStatus/Value'], 'Ready for Review')`，避免流程寫回 `In Review` 或 `Delivery Failed` 時引發無限循環。
+- **雙版本對照留痕：** 同一筆 `Governance_Delivery_Log` 紀錄同時保存 `DeliveryContentVersion`（觸發時快照）與 `LibraryVersionAfterLock`（`LockInReview` 執行後回傳版本），輔以 Power Automate 執行識別碼作為唯一 `DeliveryId`。
+- **冪等式異常收斂：** 回滾容器 `ScopeRollback` 內透過 `int(if(equals(actions('CreateAuditAttempted')?['status'], 'Succeeded'), outputs('CreateAuditAttempted')?['body/ID'], 0))` 區分審計紀錄是否已建立——已建立則原地更新為 `Failed`（不產生重複列），若前序動作已跳過（Skipped）則由備援分支補寫 `Failed`。
 
 ---
 
@@ -88,10 +88,10 @@ EnterpriseDemo-M365-SafeDoc-Handover/
 
 ### 6. 已知限制與免責聲明
 
-* **SharePoint 檔案鎖定限制：** 提交人切換 `DocStatus` 前必須關閉瀏覽器或桌面版 Office 編輯視窗，否則共用鎖定將阻斷自動狀態更新與回滾。
-* **審計清單不可竄改性：** 生產環境採用方須打破 `Governance_Delivery_Log` 權限繼承、限制一般用戶刪除權限，並配合 Microsoft Purview 保留原則。
-* **靜態代管標頭邊界：** GitHub Pages 不支援自訂 HTTP 回應標頭（如 `frame-ancestors`、`Permissions-Policy`）；展示頁已採用嚴格 `<meta>` CSP 並移除所有外部請求，若自建內網代管應於反向代理層補齊 HTTP 標頭。
-* **授權與免責：** 本專案依 [MIT License](./LICENSE) 「按現狀（AS IS）」釋出，不構成法律、合規或審計意見；採用方對任何生產環境配置與法定合規負完全責任。
+- **SharePoint 檔案鎖定限制：** 提交人切換 `DocStatus` 前必須關閉瀏覽器或桌面版 Office 編輯視窗，否則共用鎖定將阻斷自動狀態更新與回滾。
+- **審計清單不可竄改性：** 生產環境採用方須打破 `Governance_Delivery_Log` 權限繼承、限制一般用戶刪除權限，並配合 Microsoft Purview 保留原則。
+- **靜態代管標頭邊界：** GitHub Pages 不支援自訂 HTTP 回應標頭（如 `frame-ancestors`、`Permissions-Policy`）；展示頁已採用嚴格 `<meta>` CSP 並移除所有外部請求，若自建內網代管應於反向代理層補齊 HTTP 標頭。
+- **授權與免責：** 本專案依 [MIT License](./LICENSE) 「按現狀（AS IS）」釋出，不構成法律、合規或審計意見；採用方對任何生產環境配置與法定合規負完全責任。
 
 ---
 
@@ -119,7 +119,7 @@ Sharing sensitive HR, administrative, or executive review files through Shared D
 All tenant IDs, real domains, employee emails, and internal form codes have been replaced with generic placeholders (`Demo-Form`, `user@companydemo.com`, `https://demo-tenant.sharepoint.com`):
 
 ```text
-EnterpriseDemo-M365-SafeDoc-Handover/
+EnterpriseDemo-SafeDoc-Handover/
 ├── index.html                                       # Bilingual interactive demo (Strict CSP, zero external calls)
 ├── assets/
 │   ├── css/style.css                                # Local stylesheet (zero CDNs / external fonts)
@@ -140,9 +140,9 @@ EnterpriseDemo-M365-SafeDoc-Handover/
 
 ### 3. Underlying Engineering Mechanics
 
-* **5-State Machine & Loop Prevention:** Uses five states (`Draft`, `Ready for Review`, `In Review`, `Delivery Failed`, `Finalized`) paired with trigger condition `@equals(triggerOutputs()?['body/DocStatus/Value'], 'Ready for Review')` so automated writes to `In Review` or `Delivery Failed` never self-trigger.
-* **Dual-Version Traceability:** Captures `DeliveryContentVersion` (pre-lock snapshot) alongside `LibraryVersionAfterLock` (post-lock version returned by `LockInReview`), bound to the Power Automate run ID as `DeliveryId`.
-* **Idempotent Recovery:** Inside `ScopeRollback`, `int(if(equals(actions('CreateAuditAttempted')?['status'], 'Succeeded'), outputs('CreateAuditAttempted')?['body/ID'], 0))` checks whether an initial audit row exists—updating it in-place to `Failed` when present, or creating a fallback `Failed` row if the prior step was skipped.
+- **5-State Machine & Loop Prevention:** Uses five states (`Draft`, `Ready for Review`, `In Review`, `Delivery Failed`, `Finalized`) paired with trigger condition `@equals(triggerOutputs()?['body/DocStatus/Value'], 'Ready for Review')` so automated writes to `In Review` or `Delivery Failed` never self-trigger.
+- **Dual-Version Traceability:** Captures `DeliveryContentVersion` (pre-lock snapshot) alongside `LibraryVersionAfterLock` (post-lock version returned by `LockInReview`), bound to the Power Automate run ID as `DeliveryId`.
+- **Idempotent Recovery:** Inside `ScopeRollback`, `int(if(equals(actions('CreateAuditAttempted')?['status'], 'Succeeded'), outputs('CreateAuditAttempted')?['body/ID'], 0))` checks whether an initial audit row exists—updating it in-place to `Failed` when present, or creating a fallback `Failed` row if the prior step was skipped.
 
 ---
 
@@ -174,7 +174,7 @@ Prior to sanitization, four end-to-end positive and negative scenarios were exec
 
 ### 6. Known Operational Limits & Disclaimer
 
-* **SharePoint File Locking:** Submitters must close browser/desktop Office editors before switching `DocStatus` to `Ready for Review`, otherwise SharePoint Shared Locks will block automated property updates and rollbacks.
-* **Audit Log Immutability:** Production adopters must break permission inheritance on `Governance_Delivery_Log`, restrict delete permissions for standard users, and enforce Microsoft Purview retention policies.
-* **Static Hosting Headers:** GitHub Pages does not allow custom HTTP response headers (e.g., `frame-ancestors`, `Permissions-Policy`). The demo enforces strict `<meta>` CSP with zero third-party requests; internal self-hosted deployments should add HTTP security headers at the reverse proxy layer.
-* **License & Warranty:** Released under the [MIT License](./LICENSE) on an "AS IS" basis without warranty. Nothing in this repository constitutes legal, regulatory, or audit advice.
+- **SharePoint File Locking:** Submitters must close browser/desktop Office editors before switching `DocStatus` to `Ready for Review`, otherwise SharePoint Shared Locks will block automated property updates and rollbacks.
+- **Audit Log Immutability:** Production adopters must break permission inheritance on `Governance_Delivery_Log`, restrict delete permissions for standard users, and enforce Microsoft Purview retention policies.
+- **Static Hosting Headers:** GitHub Pages does not allow custom HTTP response headers (e.g., `frame-ancestors`, `Permissions-Policy`). The demo enforces strict `<meta>` CSP with zero third-party requests; internal self-hosted deployments should add HTTP security headers at the reverse proxy layer.
+- **License & Warranty:** Released under the [MIT License](./LICENSE) on an "AS IS" basis without warranty. Nothing in this repository constitutes legal, regulatory, or audit advice.
